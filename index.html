@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Draggable Calzi🐦‍🔥</title>
+  <link rel="stylesheet" href="style.css" />
+  <canvas id="mathBackground"></canvas>
+</head>
+
+<body>
+  <!-- Horizontal Scroller at top -->
+  <div class="top-scroller">
+    <div class="shimmer"></div>
+    <div class="scroll-text">
+      <span class="scroller-gradient">Draggable Calzi🐦‍🔥</span>
+      <span class="scroller-white">: A dynamic, fully draggable calculator built using </span>
+      <span class="scroller-html">HTML5 </span>
+      <span class="scroller-css"> CSS3</span> and
+      <span class="scroller-js">JavaScript (ES15)</span>
+      <span class="scroller-white"> in under 2000 lines of code within 12 hours. It supports over 10+ Mathematical
+        operations and includes a history panel for tracking calculations and Dynamic MathBackground too✌️.</span>
+      <span class="scroller-author"> Developed by Sathiaraj G | sakthig1729@gmail.com | Dynamic full-stack developer
+        skilled in the MERN stack.</span>
+    </div>
+  </div>
+
+  <div class="calculator">
+
+    <!-- Open shortcut (themed) -->
+    <button id="openCalc" class="open-btn" aria-label="Open calculator" title="Open">🖩</button>
+
+    <!-- Calculator Wrapper -->
+    <div id="calcWrapper" class="calc-wrapper show" role="application" aria-label="Calculator">
+
+      <!-- 🔹 Draggable Header -->
+      <header id="calcHeader" class="calc-header" role="toolbar" aria-label="Calculator header">
+        <!-- Left: Drag Text -->
+        <span class="drag-text">Draggable Calzi🐦‍🔥</span>
+
+        <!-- Right: Control Buttons -->
+        <div class="control-btn-container">
+
+          <!-- History Button -->
+          <button id="historyBtn" class="control-btn history" title="History" aria-label="Open History">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3a9 9 0 1 0 9 9h-2.5a6.5 6.5 0 1 1-6.5-6.5V3Z" />
+              <path d="M7 5 3 5 3 9Z" />
+              <rect x="11" y="6" width="2" height="6" rx="1" />
+              <rect x="12" y="12" width="5" height="2" rx="1" transform="rotate(45 12 12)" />
+            </svg>
+          </button>
+
+          <button id="minimizeBtn" class="control-btn minimize" title="Minimize" aria-label="Minimize">🗕</button>
+
+          <!-- Maximize Button -->
+          <button id="maximizeBtn" class="control-btn maximize" title="Maximize" aria-label="Maximize">▢</button>
+
+          <!-- Close Button -->
+          <button id="closeBtn" class="control-btn close" title="Close" aria-label="Close">✕</button>
+        </div>
+      </header>
+
+      <!-- History Drawer -->
+      <div id="historyDrawer">
+        <div class="history-panel">
+          <div id="historyList"></div>
+          <button id="clearHistory" class="clear-history-btn" aria-label="Clear History">
+            🗑 Clear History
+          </button>
+        </div>
+      </div>
+
+      <style>
+        /* Default & hover styles */
+        #historyBtn svg {
+          color: #777;
+          /* default gray */
+          transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        #historyBtn:hover svg {
+          color: #222;
+          /* darker on hover */
+          transform: scale(1.1);
+          /* slight pop */
+        }
+      </style>
+
+      <!-- Display Panel -->
+      <section class="display-area">
+        <div id="expressionLarge" class="expression-large">0</div>
+        <div id="liveResult" class="live-result">0</div>
+        <input id="hiddenInput" class="hidden-input" autocomplete="off" inputmode="decimal" />
+      </section>
+
+      <!-- Buttons Grid -->
+      <nav class="buttons" aria-label="Calculator buttons">
+        <button class="btn clear">C</button>
+        <button class="btn del">DEL</button>
+        <button class="btn operator">%</button>
+        <button class="btn operator">/</button>
+
+        <button class="btn paren">(</button>
+        <button class="btn paren">)</button>
+        <button class="btn func">x!</button>
+        <button class="btn operator">x</button>
+
+        <button class="btn func">x²</button>
+        <button class="btn func">√x</button>
+        <button class="btn func">x³</button>
+        <button class="btn func">³√x</button>
+
+        <button class="btn num">7</button>
+        <button class="btn num">8</button>
+        <button class="btn num">9</button>
+        <button class="btn operator">-</button>
+
+        <button class="btn num">4</button>
+        <button class="btn num">5</button>
+        <button class="btn num">6</button>
+        <button class="btn operator">+</button>
+
+        <button class="btn num">1</button>
+        <button class="btn num">2</button>
+        <button class="btn num">3</button>
+        <button class="btn equals">=</button>
+
+        <button class="btn num">0</button>
+        <button class="btn">.</button>
+        <button class="btn pi">π</button>
+      </nav>
+
+    </div> <!-- End calcWrapper -->
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

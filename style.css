@@ -1,0 +1,1277 @@
+/* style.css - polished glassy UI */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;600;700&display=swap');
+
+:root {
+  --bg: #080809;
+  --panel: #0f0f10;
+  --muted: #bfc6c9;
+  --operator: #f7a705;
+  /* mustard */
+  --equal: #1eff00;
+  /* parrot green */
+  --clear: #ff0400;
+  --del: #ffb14d;
+  --pi: #00ffff;
+  --func: #00ffea;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --outer-border: rgba(255, 255, 255, 0.10);
+}
+
+/* Reset */
+* {
+  box-sizing: border-box
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  font-family: Inter, system-ui, Segoe UI, Arial, sans-serif;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden
+}
+
+/* 🌟 Ultra Natural Glassy Calculator Wrapper */
+.calc-wrapper {
+  width: 310px;
+  border-radius: 16px;
+
+  /* pure frosted glass gradient */
+  background: linear-gradient(160deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.02));
+
+  /* very thin glass border for realism */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  /* realistic glass depth: inner + outer shadows */
+  box-shadow:
+    inset 0 0 8px rgba(255, 255, 255, 0.12),
+    /* inner light reflection */
+    0 10px 28px rgba(0, 0, 0, 0.35);
+  /* soft depth shadow */
+
+  /* frosted effect + light saturation */
+  -webkit-backdrop-filter: blur(14px) saturate(180%) contrast(1.05);
+  backdrop-filter: blur(14px) saturate(180%) contrast(1.05);
+
+  position: fixed;
+  left: 80px;
+  top: 80px;
+  z-index: 40;
+
+  /* smooth floating + drag animations */
+  transition:
+    transform 0.28s cubic-bezier(.22, .9, .3, 1),
+    box-shadow 0.28s ease,
+    background 1.5s linear;
+
+  user-select: none;
+  overflow: visible;
+
+  /* subtle floating */
+  animation: floatGlass 6s ease-in-out infinite alternate;
+}
+
+/* subtle floating motion */
+@keyframes floatGlass {
+  0% {
+    transform: translateY(0px) rotateZ(0deg);
+  }
+
+  50% {
+    transform: translateY(-3px) rotateZ(0.2deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotateZ(0deg);
+  }
+}
+
+/* hover for tactile feedback */
+.calc-wrapper:hover {
+  transform: translateY(-5px) scale(1.02);
+
+  /* slight highlight on hover */
+  box-shadow:
+    inset 0 0 10px rgba(255, 255, 255, 0.15),
+    0 14px 32px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(160deg,
+      rgba(255, 255, 255, 0.1),
+      rgba(255, 255, 255, 0.03));
+}
+
+/* header (right side controls like windows) */
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  /* left text + right controls */
+  align-items: center;
+  height: 28px;
+  background: rgba(26, 26, 26, 0.85);
+  /* glass dark */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 10px;
+  position: relative;
+  user-select: none;
+  cursor: grab;
+}
+
+/* while dragging */
+.calc-header:active {
+  cursor: grabbing;
+}
+
+/* 🔹 Left text */
+/* Header scroller style */
+.calc-header .drag-text {
+  font-family: calibri, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 12px;
+
+  /* Deep molten gradient inside text only */
+  background: linear-gradient(90deg,
+      #FF4500,
+      /* deep orange-red start */
+      #FF8C00,
+      /* bright golden-orange mid */
+      #FFD700
+      /* luminous gold end */
+    );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* for Firefox */
+
+  /* Flowing molten shimmer */
+  background-size: 300% 100%;
+  /* extended to make flow smoother */
+  animation: fireFlow 3s linear infinite;
+}
+
+/* 🔹 Flowing gradient animation inside text only */
+@keyframes fireFlow {
+  0% {
+    background-position: 200% 0;
+  }
+
+  50% {
+    background-position: 0% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+
+
+
+/* subtle glowing pulse */
+@keyframes glow-pulse {
+  from {
+    text-shadow: 0 0 4px rgba(255, 152, 0, 0.4);
+  }
+
+  to {
+    text-shadow: 0 0 10px rgba(255, 152, 0, 1);
+  }
+}
+
+/* 🔹 Right side (window buttons) */
+.header-right {
+  display: flex;
+  gap: 6px;
+}
+
+.header-left {
+  display: contents;
+}
+
+
+.header-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.header-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.2px;
+  /* reduced from 8px to minimal */
+  padding: 2px;
+  /* optional — keeps buttons from touching container edges */
+}
+
+/* --- Glassy Square Corner Buttons --- */
+/* Control buttons */
+.control-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(180deg, #18191b, #0c0c0d);
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.05),
+    inset -3px -3px 8px rgba(0, 0, 0, 0.65),
+    0 3px 8px rgba(0, 0, 0, 0.48);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  color: inherit;
+}
+
+/* Control buttons container - pinned to top-right */
+.control-btn-container {
+  display: flex;
+  gap: 0;
+  /* no horizontal gap */
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* ---------------- Close Button ---------------- */
+.control-btn.close {
+  background: linear-gradient(180deg, #18191b, #0c0c0d);
+  /* same as .num */
+  color: #ff5c5c;
+  /* red icon */
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.05),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Keep icon red on hover */
+.control-btn.close:hover {
+  transform: translateY(-2px);
+  color: #ff5c5c;
+  /* same bright red */
+  background: linear-gradient(180deg, #202122, #111112);
+  /* slightly brighter black gradient */
+  box-shadow:
+    inset 1px 1px 3px rgba(255, 255, 255, 0.06),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.55),
+    0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------------- Maximize Button ---------------- */
+.control-btn.maximize {
+  background: linear-gradient(180deg, #18191b, #0c0c0d);
+  /* deep black */
+  color: #aaa;
+  /* gray icon */
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.05),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.control-btn.maximize:hover {
+  color: #ddd;
+  /* slightly brighter gray */
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #202122, #111112);
+  box-shadow:
+    inset 1px 1px 3px rgba(255, 255, 255, 0.06),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.55),
+    0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------------- History Button ---------------- */
+
+/* History Drawer (wrapper) */
+#historyDrawer {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: -350px;
+  width: 100%;
+  max-height: 0; /* collapsed */
+  overflow: hidden;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 1000;
+  border-radius: 12px;
+  transform-origin: top center;
+  transform: scaleY(0.95);
+
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.08);
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+
+  /* Smooth transitions for both directions */
+  transition:
+    max-height 0.55s cubic-bezier(.19, 1, .22, 1),
+    opacity 0.35s ease,
+    transform 0.45s ease;
+}
+
+/* Open state */
+#historyDrawer.open {
+  max-height: 400px;
+  opacity: 1;
+  pointer-events: auto;
+  transform: scaleY(1);
+}
+
+
+/* Panel content */
+.history-panel {
+  padding: 15px;
+  color: #fff;
+  overflow-y: auto;
+  max-height: 300px;
+  /* makes inner scrollable */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+  overscroll-behavior: contain;
+}
+
+/* For Webkit (Chrome/Edge) */
+.history-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.history-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+}
+
+/* Clear history button */
+.clear-history-btn {
+  margin-top: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 700;
+  font-style: italic;
+  cursor: pointer;
+  color: #000;
+  /* Black text */
+  background: linear-gradient(90deg, #FF6F00, #FFD600, #FF3D00);
+  transition: transform 0.2s cubic-bezier(0.55, 0.06, 0.68, 0.19),
+    background 0.25s ease;
+}
+
+/* Hover = roasted shade */
+.clear-history-btn:hover {
+  background: linear-gradient(90deg, #E65100, #FFC400, #E53935);
+}
+
+/* Active = tiny inward press */
+.clear-history-btn:active {
+  transform: scale(0.97);
+  /* slight 0.01 inch inward press */
+  background: linear-gradient(90deg, #BF360C, #FFAB00, #C62828);
+}
+
+/* Bounce effect after release */
+.clear-history-btn:focus:not(:active) {
+  animation: clearBtnBounce 0.25s cubic-bezier(0.3, 1.4, 0.4, 1);
+}
+
+@keyframes clearBtnBounce {
+  0% {
+    transform: scale(0.97);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  /* bounce out */
+  100% {
+    transform: scale(1);
+  }
+
+  /* settle back */
+}
+
+
+/* Responsive */
+@media (max-width: 420px) {
+  #historyDrawer {
+    width: 92%;
+    left: 4%;
+    top: 60px;
+  }
+}
+
+
+
+
+
+.control-btn.history {
+  background: linear-gradient(180deg, #1b1c1e, #0a0a0a);
+  /* glassy deep black */
+  color: #c5c5c5;
+  /* softer silver text/icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-family: "Segoe UI", "Orbitron", "Montserrat", sans-serif;
+  /* sharp futuristic font */
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  overflow: hidden;
+}
+
+
+
+/* Use SVG inside button */
+.control-btn.history svg {
+  width: 16px;
+  height: 16px;
+  fill: #aaa;
+  /* default gray */
+  transition: fill 0.25s ease, transform 0.25s ease;
+}
+
+/* Hover effect */
+.control-btn.history:hover {
+  transform: translateY(-2px) scale(1.05);
+  background: linear-gradient(180deg, #202122, #121212);
+  box-shadow:
+    inset 1px 1px 3px rgba(255, 255, 255, 0.07),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.55),
+    0 6px 18px rgba(0, 0, 0, 0.6),
+    0 0 12px rgba(255, 215, 0, 0.25);
+  /* golden glow */
+}
+
+/* Icon animation */
+.control-btn.history:hover svg {
+  fill: #ffcc00;
+  /* golden shine on hover */
+  transform: scale(1.15) rotate(-8deg);
+}
+
+/* Optional small ripple highlight when clicked */
+.control-btn.history:active {
+  transform: scale(0.96);
+  box-shadow: 0 0 18px rgba(255, 200, 50, 0.45) inset;
+}
+
+/* Maximize hover */
+#maximizeBtn:hover {
+  background: #2c2c2c;
+}
+
+/* Close hover */
+#closeBtn:hover {
+  background: #a00;
+  color: #fff;
+}
+
+
+
+/* Hover: glassy shine + subtle glow */
+.control-btn:hover {
+  transform: scale(1.05);
+  color: #fff;
+  background: linear-gradient(180deg, #202124, #101011);
+}
+
+/* Centered twinkle effect for hover */
+.control-btn::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: rotate(25deg) translateX(-150%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.control-btn:hover::after {
+  opacity: 1;
+  animation: twinkleBtn 0.1s ease-in-out;
+}
+
+/* Keyframe for twinkle */
+@keyframes twinkleBtn {
+  0% {
+    transform: rotate(25deg) translateX(-150%);
+  }
+
+  50% {
+    transform: rotate(25deg) translateX(50%);
+  }
+
+  100% {
+    transform: rotate(25deg) translateX(150%);
+  }
+}
+
+/* Specific button accents */
+.control-btn.close:hover {
+  background: linear-gradient(145deg, #330000, #111111);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 50, 50, 0.3),
+    0 3px 10px rgba(180, 0, 0, 0.5);
+  color: #ff5c5c;
+}
+
+.control-btn.maximize:hover {
+  background: linear-gradient(145deg, #111111, #222222);
+  box-shadow:
+    inset 0 2px 6px rgba(180, 220, 255, 0.25),
+    0 3px 10px rgba(0, 150, 255, 0.4);
+  color: #a0dfff;
+}
+
+.control-btn.history:hover {
+  background: linear-gradient(145deg, #111111, #222222);
+  box-shadow:
+    inset 0 2px 6px rgba(180, 255, 180, 0.25),
+    0 3px 10px rgba(0, 180, 0, 0.4);
+  color: #b4ffb4;
+}
+
+
+/* display area - top (expression) and bottom (live result) */
+.display-area {
+  padding: 10px 16px 8px 16px;
+  /* less top/bottom padding */
+  text-align: right;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.006), rgba(0, 0, 0, 0.01));
+}
+
+.expression-large {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  min-height: 56px;
+  font-family: 'Poppins', 'Inter', 'Montserrat', sans-serif;
+  letter-spacing: 0.5px;
+  /* background:rgba(255, 152, 0, 1); */
+
+  background: whitesmoke;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+.live-result {
+  margin-top: 6px;
+  font-size: 18px;
+  color: var(--equal) !important;
+  min-height: 22px;
+  font-family: 'Digital-7', ui-monospace, monospace;
+}
+
+/* small helper for transient animated clone */
+.transit-clone {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 9999;
+  font-family: inherit;
+  will-change: transform, opacity;
+  white-space: nowrap;
+}
+
+/* input is hidden (we capture keyboard) */
+.hidden-input {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 12px;
+
+  /* Dark, deep glassy panel */
+  background: rgba(11, 11, 11, 0.35);
+  /* dark glass */
+  backdrop-filter: blur(12px) saturate(150%) brightness(1.05);
+  -webkit-backdrop-filter: blur(12px) saturate(150%) brightness(1.05);
+
+  /* Subtle mirror edge */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+
+  /* Depth & soft shadows */
+  box-shadow:
+    inset 2px 2px 8px rgba(255, 255, 255, 0.05),
+    inset -2px -2px 10px rgba(0, 0, 0, 0.6),
+    0 6px 20px rgba(0, 0, 0, 0.4);
+
+  /* Smooth hover/transition for the whole panel */
+  transition: transform 0.15s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+/* Optional hover for container panel: subtle top light reflection */
+.buttons:hover {
+  transform: translateY(-1px);
+  background: rgba(15, 15, 15, 0.4);
+  box-shadow:
+    inset 4px 4px 12px rgba(255, 255, 255, 0.08),
+    inset -4px -4px 12px rgba(0, 0, 0, 0.6),
+    0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+
+.btn {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 8px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  color: #fff;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Glassy mirror background */
+  background: rgba(255, 255, 255, 0.05);
+  /* slight transparency */
+  backdrop-filter: blur(12px) saturate(180%) brightness(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(180%) brightness(1.2);
+
+  /* Reflections and depth */
+  box-shadow:
+    inset 2px 2px 8px rgba(255, 255, 255, 0.25),
+    /* top-left light reflection */
+    inset -2px -2px 8px rgba(0, 0, 0, 0.4),
+    /* bottom-right shadow */
+    0 4px 12px rgba(0, 0, 0, 0.3);
+  /* outer depth */
+
+  /* Smooth transitions */
+  transition: transform 0.15s ease,
+    box-shadow 0.2s ease,
+    filter 0.15s ease,
+    background 0.2s ease;
+}
+
+/* Hover effect: mirror reflection emphasized */
+.btn:hover {
+  transform: translateY(-2px) scale(1.001);
+  background: rgba(255, 255, 255, 0.1);
+  /* more reflective */
+  box-shadow:
+    inset 4px 4px 12px rgba(255, 255, 255, 0.35),
+    inset -4px -4px 12px rgba(0, 0, 0, 0.45),
+    0 6px 16px rgba(0, 0, 0, 0.35);
+  filter: brightness(1.2) contrast(1.15);
+}
+
+/* Active click effect: slight press */
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    inset 1px 1px 4px rgba(255, 255, 255, 0.2),
+    inset -1px -1px 6px rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+  filter: brightness(1.1) contrast(1.05);
+}
+
+/* NUMBER buttons: deep black steel + glassy shine */
+.num {
+  background: linear-gradient(180deg, #18191b, #0c0c0d);
+  color: #fff;
+
+  /* Slightly brighter thin border */
+  border: 1px solid rgba(255, 255, 255, 0.22);
+
+  /* Gentle metallic shine */
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.05),
+    inset -3px -3px 8px rgba(0, 0, 0, 0.65),
+    0 3px 8px rgba(0, 0, 0, 0.48);
+
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.num {
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  /* subtle edge highlight */
+  border-radius: 12px;
+  padding: 10px 8px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  color: #fff;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Deep black glossy background */
+  background: linear-gradient(180deg, #0b0b0b, #1a1a1a);
+  backdrop-filter: blur(6px) saturate(150%) brightness(1.1);
+  -webkit-backdrop-filter: blur(6px) saturate(150%) brightness(1.1);
+
+  /* Depth and subtle reflection */
+  box-shadow:
+    inset 2px 2px 6px rgba(255, 255, 255, 0.05),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.6),
+    0 3px 8px rgba(0, 0, 0, 0.35);
+
+  transition: transform 0.12s ease,
+    box-shadow 0.18s ease,
+    filter 0.12s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.num:hover {
+  /* Minimal movement, sharp shine */
+  transform: translateY(-1px) scale(1.01);
+  border-color: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #0b0b0b, #2c2c2c);
+  /* subtle top shine */
+  box-shadow:
+    inset 4px 4px 12px rgba(255, 255, 255, 0.15),
+    inset -2px -2px 10px rgba(0, 0, 0, 0.6),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+  filter: brightness(1.08) contrast(1.05);
+}
+
+.num:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    inset 1px 1px 3px rgba(255, 255, 255, 0.05),
+    inset -1px -1px 6px rgba(0, 0, 0, 0.5),
+    0 2px 5px rgba(0, 0, 0, 0.3);
+  filter: brightness(1) contrast(1);
+}
+
+/* === Base operator & special buttons //  Black glossy operators === */
+/* === Combined Stylish Operator & Special Buttons with Clear Animations === */
+.operator,
+.paren,
+.pi,
+.func,
+.del,
+.equals,
+.clear {
+  /* Layout & typography */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 18px;
+  padding: 14px 8px;
+  cursor: pointer;
+  border-radius: 12px;
+  /* uniform radius */
+  min-height: 38px;
+
+  /* Colors & backgrounds */
+  color: #fff;
+  background: linear-gradient(180deg, #0b0b0b, #1a1a1a);
+  border: 2px solid rgba(255, 255, 255, 0.05);
+
+  /* Effects */
+  backdrop-filter: blur(6px) saturate(150%) brightness(1.1);
+  -webkit-backdrop-filter: blur(6px) saturate(150%) brightness(1.1);
+  box-shadow:
+    inset 2px 2px 6px rgba(255, 255, 255, 0.05),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.6),
+    0 3px 8px rgba(0, 0, 0, 0.35);
+
+  /* Transition */
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
+
+}
+
+/* === Press (press bounce) for all buttons === */
+.operator:active,
+.paren:active,
+.pi:active,
+.func:active,
+.del:active,
+.equals:active {
+  transform: translateY(2px) scale(0.94);
+  box-shadow:
+    inset 2px 2px 4px rgba(0, 0, 0, 0.6),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.05);
+  filter: brightness(0.95) contrast(1.05);
+}
+
+
+/* === Special styling for Clear button === */
+.clear {
+  font-family: "Orbitron", sans-serif;
+  border: none;
+  border-radius: 6px;
+  /* slightly smaller for uniqueness */
+  padding: 8px 12px;
+
+  /* Lava gradient */
+  background: linear-gradient(to bottom, #ff4500, #b30000),
+    linear-gradient(to top, #ff6347, #d10000);
+  background-blend-mode: overlay;
+
+  /* Transition for hover and press */
+  transition: background 0.3s ease-in-out, transform 0.15s ease-in-out;
+}
+
+/* Hover effect for Clear button */
+.clear:hover {
+  background: linear-gradient(to top, #ff4500, #b30000),
+    linear-gradient(to bottom, #ff6347, #d10000);
+  /* flip direction */
+  transform: scale(1.028);
+  /* slight grow */
+}
+
+/* Press effect for Clear button */
+.clear:active {
+  background: linear-gradient(to bottom, #ff4500, #b30000),
+    linear-gradient(to top, #ff6347, #d10000);
+  /* reset */
+  transform: scale(0.985);
+  /* subtle press */
+  transition: transform 0.08s ease-out;
+  /* faster press animation */
+}
+
+
+/* Hover (sharp shine, minimal movement) */
+.operator:hover,
+.paren:hover,
+.pi:hover,
+.func:hover {
+  transform: translateY(-1px) scale(1.01);
+  border-color: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #0b0b0b, #2c2c2c);
+  box-shadow:
+    inset 4px 4px 12px rgba(255, 255, 255, 0.15),
+    inset -2px -2px 10px rgba(0, 0, 0, 0.6),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+  filter: brightness(1.08) contrast(1.05);
+}
+
+
+
+.del {
+  background: linear-gradient(180deg, #ff6a00, #ff1e00);
+  /* resting: orangish-red dragon */
+  color: #fff;
+  font-weight: 600;
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  /* reduced to align with other buttons */
+  cursor: pointer;
+
+  transition: background 0.25s ease-in-out, transform 0.15s ease-in-out;
+}
+
+.del:hover {
+  background: linear-gradient(180deg, #ff3300, #ff7700);
+  /* 🔥 sudden lava flip with more orangish tone */
+  transform: scale(1.02);
+}
+
+.del:active {
+  background: linear-gradient(180deg, #ff6a00, #ff1e00);
+  /* reset */
+  transform: scale(0.95);
+  /* ⬅️ pressed in by 5% */
+  transition: transform 0.08s ease-out;
+}
+
+
+
+.equals {
+  background: #15ff00;
+  color: #000;
+  /* black text for contrast */
+  font-weight: 700;
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 0.5px;
+
+  border: 2px solid #15ff00;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: all 0.1s ease-in-out;
+}
+
+.equals:hover {
+  background: #15ff00;
+  color: black;
+  /* keep solid neon feel */
+  border-color: #15ff00;
+  transform: scale(1.03);
+  /* slight hover grow */
+}
+
+.equals:active {
+  background: #15ff00;
+  transform: scale(0.98);
+  /* gentle press-in */
+  transition: transform 0.08s ease-out;
+  /* smooth & subtle */
+}
+
+/* open-btn (floating) */
+.open-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(180deg, var(--equal), #12c86a);
+  color: #00221a;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(30, 255, 0, 0.12);
+  transition: transform 0.2s ease;
+
+}
+
+.open-btn:hover {
+  transform: scale(1.04)
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+
+#historyList {
+  list-style: none;
+  margin: 0;
+  padding: 12px 16px;
+  max-height: 380px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+#historyList li {
+  margin: 6px 0;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.history-item {
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 15px;
+  color: #eee;
+  letter-spacing: 0.3px;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.history-item:first-child {
+  border-top: none;
+}
+
+.history-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(3px);
+  cursor: pointer;
+}
+
+.history-item:active {
+  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+#historyList::-webkit-scrollbar {
+  width: 6px;
+}
+
+#historyList::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+#historyList::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+
+
+
+
+/* Calculator wrapper outline (always visible) */
+#calcWrapper {
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  /* match calc-wrapper */
+  overflow: hidden;
+  /* ensures rounded corners fully clip children */
+  box-shadow: 0 2px 6px rgba(255, 255, 255, 0.15);
+  position: absolute;
+  z-index: 10;
+}
+
+/* #calcWrapper {
+  border: 1.5px solid rgba(255,255,255,0.8);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(255,255,255,0.15);
+} */
+
+
+/* Display panel default */
+.display-area {
+  border: none;
+  /* no border by default */
+  border-radius: 6px;
+  padding: 12px;
+  transition: border 0.25s ease, box-shadow 0.25s ease;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Focused display */
+.display-area.focused {
+  border: 1.5px solid #ffffff;
+  /* thin bright white border */
+  box-shadow: 0 2px 6px rgba(255, 255, 255, 0.2);
+  /* subtle glow */
+}
+
+/* History Drawer */
+
+.history-item {
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+
+.history-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+
+
+/* History items */
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Top Fixed Glassy Scroller ---------- */
+.top-scroller {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  /* Transparent, floating glass look */
+  background: rgba(255, 255, 255, 0.03);
+  /* ultra-light, almost invisible */
+  backdrop-filter: blur(16px) saturate(180%);
+  /* heavy blur + slight color pop */
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+
+  /* subtle glass shine and glow layers */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  /* thin glass edge */
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.05),
+    /* very soft outer shadow */
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  /* inner glow */
+
+  overflow: hidden;
+  z-index: 9999;
+  padding: 10px 0;
+
+  font-family: 'Poppins', 'Inter', sans-serif;
+  color: #ffffffdd;
+  /* floating semi-transparent text */
+
+  /* optional smooth transitions */
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+/* subtle reflective shimmer for premium glass look */
+.top-scroller::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(120deg,
+      rgba(255, 255, 255, 0.02) 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.02) 100%);
+  background-size: 200% 100%;
+  animation: glassShimmer 8s linear infinite;
+  pointer-events: none;
+
+  /* Make sure animation runs initially */
+  animation-play-state: running;
+}
+
+/* Pause shimmer on hover */
+.top-scroller:hover::before {
+  animation-play-state: paused;
+}
+
+
+@keyframes glassShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+
+/* ---------- Scrolling Text Container ---------- */
+.scroll-text {
+  display: inline-block;
+  white-space: nowrap;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  animation: scroll-left 30s linear infinite;
+  /* slow readable */
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------- Text Segments ---------- */
+.scroller-gradient {
+  font-weight: 700;
+  background: linear-gradient(90deg, #FF6F00, #FFD600, #FF3D00);
+  /* orangish-yellow-red */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.scroller-white {
+  color: #fff;
+  font-weight: 500;
+}
+
+.scroller-html {
+  color: white;
+  background: #ff3300;
+  /* HTML5 logo orange */
+  padding: 2px 6px;
+  border-radius: 4px; 
+  font-weight: 600;
+}
+
+.scroller-css {
+  color: white;
+  background: #0033ff;
+  /* CSS3 logo blue */
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.scroller-js {
+  color: black;
+  background: #ffe100;
+  /* JS logo yellow */
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.scroller-author {
+  font-weight: 700;
+  background: linear-gradient(90deg, #FF6F00, #FFD600, #FF3D00);
+  /* orangish-yellow-red */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#historyWrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+}
+
+#historyWrapper.open {
+  max-height: 300px;
+  /* enough to show 10 calculations */
+  opacity: 1;
+}
