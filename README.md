@@ -1,6 +1,6 @@
 # 🧮 Draggable Calzi 🐦‍🔥  
 
-A **dynamic, fully draggable calculator** built using **HTML5, CSS3, and JavaScript (ES15)** — developed under **2000 lines of code within 12 hours**.  
+A **dynamic, fully draggable calculator** built using **HTML5, CSS3, and JavaScript (ES15)** — developed under **2000 lines of code within 2 hours**.  
 
 ✨ Features:  
 - Supports **10+ mathematical operations**  
